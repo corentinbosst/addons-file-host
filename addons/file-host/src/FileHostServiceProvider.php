@@ -52,22 +52,9 @@ class FileHostServiceProvider extends BaseAddonServiceProvider
     protected function registerSettingsItems(): void
     {
         try {
-            $settings = $this->app->make('settings');
-
-            if (!app()->bound('corentin_website_card_registered')) {
-                $settings->addCard(
-                    'corentin-website',
-                    'file-host::messages.menu_card',
-                    'file-host::messages.menu_card_desc',
-                    55
-                );
-                app()->instance('corentin_website_card_registered', true);
-            }
-
-            // Utilise la même permission custom que les contrôleurs pour éviter
-            // qu'un admin voie le lien menu mais obtienne un 403 en cliquant dessus.
-            $settings->addCardItem(
-                'corentin-website',
+            // Même permission que les contrôleurs pour éviter un lien visible menant à un 403.
+            $this->app->make('settings')->addCardItem(
+                'extensions',
                 'file-host',
                 'file-host::messages.title',
                 'file-host::messages.subtitle',

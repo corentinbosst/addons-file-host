@@ -54,7 +54,7 @@ Host Drive applique plusieurs couches de protection pour garantir l'intégrité 
 3. Cliquez sur **Personnalisation**
 4. Recherchez **"file-host"** dans la liste des extensions disponibles
 5. Cliquez sur **Installer**
-6. ✅ L'addon est actif — le menu **Corentin WebSite Addons → Hébergement de Fichiers** apparaît dans votre admin
+6. ✅ L'addon est actif — l'entrée **Hébergement de Fichiers** apparaît dans **Paramètres → Extensions**
 
 
 ---
@@ -87,7 +87,7 @@ Host Drive applique plusieurs couches de protection pour garantir l'intégrité 
 
 ## ⚙️ Utilisation
 
-Une fois installé, accédez à **Corentin WebSite Addons → Hébergement de Fichiers** dans votre panel admin.
+Une fois installé, accédez à **Paramètres → Extensions → Hébergement de Fichiers** dans votre panel admin.
 
 Les fichiers sont servis sous le préfixe fixe `/drive` : `https://votre-site.com/drive/mon-image.png`
 

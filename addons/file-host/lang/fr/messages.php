@@ -36,6 +36,4 @@ return [
     'forbidden_type' => 'Type de fichier interdit.',
     'copy_link' => 'Copier le lien',
     'delete' => 'Supprimer',
-    'menu_card' => 'Corentin WebSite Addons',
-    'menu_card_desc' => 'Gérer les extensions et automatisations Corentin WebSite.',
 ];

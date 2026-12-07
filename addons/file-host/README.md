@@ -1,14 +1,14 @@
 # 📁 Host Drive — Addon pour ClientXCMS V2
 
 > Hébergez, gérez et partagez vos fichiers directement depuis votre panel ClientXCMS V2.  
-> Images, PDF, vidéos — tout est centralisé, sécurisé et accessible via un lien direct personnalisable.
+> Images, PDF, vidéos — tout est centralisé, sécurisé et accessible via un lien direct.
 
 ---
 
 ## ✨ Fonctionnalités
 
 - **Upload simplifié** — Glissez-déposez vos fichiers ou sélectionnez-les manuellement (jusqu'à 50 Mo).
-- **Liens directs personnalisables** — Configurez un préfixe d'URL sur mesure (ex : `/drive/mon-image.png`).
+- **Liens directs** — Chaque fichier est accessible via `/drive/{nom}` (le nom du lien est modifiable).
 - **Aperçu intégré** — Prévisualisez images, PDF et vidéos en plein écran depuis l'interface d'administration.
 - **Statistiques de consultation** — Suivez le nombre de vues par fichier.
 - **Hébergement privé** — Vos fichiers restent sur votre serveur, sous votre contrôle.
@@ -51,7 +51,7 @@ Host Drive applique plusieurs couches de protection pour garantir l'intégrité 
 3. Cliquez sur **Personnalisation**
 4. Recherchez **"file-host"** dans la liste des extensions disponibles
 5. Cliquez sur **Installer**
-6. ✅ L'addon est actif — le menu **Corentin WebSite Addons → Hébergement de Fichiers** apparaît dans votre admin
+6. ✅ L'addon est actif — l'entrée **Hébergement de Fichiers** apparaît dans **Paramètres → Extensions**
 
 
 ---
@@ -82,17 +82,11 @@ Host Drive applique plusieurs couches de protection pour garantir l'intégrité 
 
 ---
 
-## ⚙️ Configuration
+## ⚙️ Utilisation
 
-Une fois installé, accédez à **Corentin WebSite Addons → Hébergement de Fichiers** dans votre panel admin.
+Une fois installé, accédez à **Paramètres → Extensions → Hébergement de Fichiers** dans votre panel admin.
 
-| Paramètre | Description | Défaut |
-|---|---|---|
-| **Préfixe de l'URL** | La première partie des liens de téléchargement | `drive` |
-
-Exemple avec le préfixe `drive` : `https://votre-site.com/drive/mon-image.png`
-
-> ⚠️ Après avoir changé le préfixe, **actualisez la page** pour que les nouveaux liens soient actifs.
+Les fichiers sont servis sous le préfixe fixe `/drive` : `https://votre-site.com/drive/mon-image.png`
 
 ---
 
