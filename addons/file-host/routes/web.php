@@ -12,19 +12,10 @@
  */
 
 use App\Addons\FileHost\Http\Controllers\FileHostPublicController;
+use App\Addons\FileHost\Models\FileHost;
 use Illuminate\Support\Facades\Route;
 
-// On utilise un {prefix} dynamique au lieu d'appeler setting() ici.
-// Appeler setting() au top-level des routes est incompatible avec php artisan route:cache
-// (la valeur serait figée au moment du cache, ignorant tout changement ultérieur).
-// Le contrôleur se charge de vérifier que le préfixe correspond au setting configuré.
-Route::get('/{prefix}/{uuid}', [FileHostPublicController::class, 'download'])
+Route::get('/'.FileHost::PREFIX.'/{uuid}', [FileHostPublicController::class, 'download'])
     ->name('download')
-    ->where('prefix', '[a-zA-Z0-9\-\_]+')
     ->where('uuid', '[a-zA-Z0-9\.\-_]+(?:\/[a-zA-Z0-9\.\-_]+)*')
-    ->withoutMiddleware([
-        // Middleware de maintenance ClientXCMS (groupe web)
-        \App\Http\Middleware\MaintenanceMiddleware::class,
-        // Note : PreventRequestsDuringMaintenance est un middleware GLOBAL (Kernel), withoutMiddleware()
-        // est inefficace contre lui. Il est géré par FileHostMaintenanceBypass (prépendé au Kernel).
-    ]);
+    ->withoutMiddleware([\App\Http\Middleware\MaintenanceMiddleware::class]);

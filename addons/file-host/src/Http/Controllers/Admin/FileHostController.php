@@ -15,11 +15,9 @@ namespace App\Addons\FileHost\Http\Controllers\Admin;
 
 use App\Addons\FileHost\Models\FileHost;
 use App\Http\Controllers\Controller;
-use App\Models\Admin\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Log;
 
 class FileHostController extends Controller
 {
@@ -31,32 +29,8 @@ class FileHostController extends Controller
         staff_aborts_permission(self::PERMISSION);
 
         $files = FileHost::orderBy('created_at', 'desc')->paginate(15);
-        $prefix = setting('file_host_prefix', 'drive');
 
-        return view('file-host_admin::index', [
-            'files'  => $files,
-            'prefix' => $prefix,
-        ]);
-    }
-
-    public function updateSettings(Request $request)
-    {
-        staff_aborts_permission(self::PERMISSION);
-
-        $request->validate([
-            'file_host_prefix' => 'required|string|max:100',
-        ]);
-
-        $prefix = trim($request->file_host_prefix, '/');
-        $prefix = preg_replace('/[^a-zA-Z0-9\-\_\/]/', '', $prefix);
-        $prefix = preg_replace('/\.\.+/', '', $prefix);
-        $prefix = preg_replace('/\/+/', '/', $prefix);
-        $prefix = trim($prefix, '/');
-        $prefix = $prefix ?: 'drive';
-
-        Setting::updateSettings(['file_host_prefix' => $prefix]);
-
-        return redirect()->route('admin.file-host.index')->with('success', __('file-host::messages.success_update'));
+        return view('file-host_admin::index', ['files' => $files]);
     }
 
     public function upload(Request $request)
@@ -66,10 +40,6 @@ class FileHostController extends Controller
         $request->validate([
             'file' => 'required|file|max:51200',
         ]);
-
-        if (!$request->hasFile('file')) {
-            return redirect()->route('admin.file-host.index');
-        }
 
         $file = $request->file('file');
         $ext = strtolower(pathinfo($file->getClientOriginalName(), PATHINFO_EXTENSION));
@@ -117,7 +87,6 @@ class FileHostController extends Controller
         }
 
         $file->original_name = $this->sanitizeFileName($request->original_name);
-        $file->save();
 
         $newUuid = strtolower($request->uuid);
         $newUuid = preg_replace('/[^a-z0-9\/\.\-_]/', '-', $newUuid);
@@ -132,8 +101,9 @@ class FileHostController extends Controller
             }
 
             $file->uuid = $newUuid;
-            $file->save();
         }
+
+        $file->save();
 
         return redirect()->route('admin.file-host.index')->with('success', __('file-host::messages.success_update'));
     }

@@ -19,6 +19,9 @@ use Illuminate\Support\Facades\Storage;
 
 class FileHost extends Model
 {
+    /** Préfixe fixe des liens publics : /drive/{uuid}. */
+    public const PREFIX = 'drive';
+
     public const DOWNLOAD_ONLY_MIMES = [
         'text/html',
         'image/svg+xml',
@@ -99,18 +102,6 @@ class FileHost extends Model
         ]);
     }
 
-    /**
-     * Récupère le préfixe de l'URL avec fallback.
-     */
-    public static function getPrefix(): string
-    {
-        try {
-            return setting('file_host_prefix', 'drive') ?: 'drive';
-        } catch (\Throwable) {
-            return 'drive';
-        }
-    }
-
     protected $table = 'file_hosts';
 
     protected $fillable = [
@@ -138,10 +129,7 @@ class FileHost extends Model
 
     public function getUrlAttribute()
     {
-        return route('file-host.download', [
-            'prefix' => self::getPrefix(),
-            'uuid'   => $this->uuid,
-        ]);
+        return route('file-host.download', ['uuid' => $this->uuid]);
     }
 
     public function getHumanSizeAttribute(): string

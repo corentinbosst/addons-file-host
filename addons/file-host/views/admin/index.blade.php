@@ -42,80 +42,51 @@
 
 
                     <div class="p-4 border-b dark:border-gray-700">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
-                            <div class="border rounded-lg dark:border-gray-700 overflow-hidden">
-                                <div class="px-4 py-3 border-b dark:border-gray-700 bg-gray-50 dark:bg-slate-800 flex items-center gap-2">
-                                    <i class="bi bi-cloud-arrow-up text-gray-600 dark:text-gray-400"></i>
-                                    <span class="font-semibold text-sm text-gray-800 dark:text-gray-200">{{ __('file-host::messages.upload_title') }}</span>
-                                </div>
-                                <div class="p-4">
-                                    <form action="{{ route('admin.file-host.upload') }}" method="POST" enctype="multipart/form-data" id="uploadForm">
-                                        @csrf
-                                        <input type="file" name="file" id="fileInput" style="display:none;" onchange="onFileChosen(this)" required>
-
-                                        <div id="dropZone"
-                                             onclick="document.getElementById('fileInput').click()"
-                                             ondragover="event.preventDefault();this.classList.add('dz-over')"
-                                             ondragleave="this.classList.remove('dz-over')"
-                                             ondrop="handleFileDrop(event)"
-                                             class="border-2 border-dashed border-gray-200 dark:border-gray-600 rounded-lg p-6 text-center cursor-pointer transition-all hover:border-gray-400 dark:hover:border-gray-400 hover:bg-gray-50 dark:hover:bg-slate-800">
-
-                                            <div id="dz-icon" class="text-4xl text-gray-300 dark:text-gray-600 mb-2 transition-transform">
-                                                <i class="bi bi-cloud-arrow-up-fill"></i>
-                                            </div>
-                                            <div id="dz-title" class="text-sm font-semibold text-gray-700 dark:text-gray-300">{{ __('file-host::messages.drop_files') }}</div>
-                                            <div id="dz-sub" class="text-xs text-gray-400 mt-1">
-                                                {{ __('file-host::messages.click_to_choose') }} — {{ __('file-host::messages.max_size') }}
-                                            </div>
-                                            <div id="dz-file-info" style="display:none" class="mt-3">
-                                                <div class="inline-flex items-center gap-2 bg-gray-100 dark:bg-slate-700 border border-gray-200 dark:border-gray-600 rounded-lg px-3 py-1.5">
-                                                    <i class="bi bi-file-earmark-check text-green-500"></i>
-                                                    <span id="dz-filename" class="text-xs font-bold text-gray-700 dark:text-gray-300 max-w-[180px] truncate block"></span>
-                                                    <span id="dz-filesize" class="text-xs text-gray-400"></span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div id="dz-actions" style="display:none" class="mt-3 flex justify-end items-center gap-2">
-                                            <button type="button" onclick="resetUpload()" class="btn btn-light text-sm">{{ __('file-host::messages.cancel') }}</button>
-                                            <button type="submit" class="btn btn-primary text-sm">
-                                                <i class="bi bi-upload mr-1"></i> {{ __('file-host::messages.submit_upload') }}
-                                            </button>
-                                        </div>
-                                        <div id="dz-footer" class="mt-2 text-right">
-                                            <span class="text-xs text-gray-300 dark:text-gray-600">
-                                                <i class="bi bi-lock mr-1"></i>{{ __('file-host::messages.private_hosting') }}
-                                            </span>
-                                        </div>
-                                    </form>
-                                </div>
+                        <div class="border rounded-lg dark:border-gray-700 overflow-hidden">
+                            <div class="px-4 py-3 border-b dark:border-gray-700 bg-gray-50 dark:bg-slate-800 flex items-center gap-2">
+                                <i class="bi bi-cloud-arrow-up text-gray-600 dark:text-gray-400"></i>
+                                <span class="font-semibold text-sm text-gray-800 dark:text-gray-200">{{ __('file-host::messages.upload_title') }}</span>
                             </div>
+                            <div class="p-4">
+                                <form action="{{ route('admin.file-host.upload') }}" method="POST" enctype="multipart/form-data" id="uploadForm">
+                                    @csrf
+                                    <input type="file" name="file" id="fileInput" style="display:none;" onchange="onFileChosen(this)" required>
 
-                            <div class="border rounded-lg dark:border-gray-700 overflow-hidden">
-                                <div class="px-4 py-3 border-b dark:border-gray-700 bg-gray-50 dark:bg-slate-800 flex items-center gap-2">
-                                    <i class="bi bi-gear text-gray-600 dark:text-gray-400"></i>
-                                    <span class="font-semibold text-sm text-gray-800 dark:text-gray-200">{{ __('file-host::messages.url_config') }}</span>
-                                </div>
-                                <div class="p-4">
-                                    <form action="{{ route('admin.file-host.settings.update') }}" method="POST">
-                                        @csrf
-                                        <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">{{ __('file-host::messages.url_prefix') }}</label>
-                                        <div class="flex rounded-lg border border-gray-200 dark:border-gray-600 overflow-hidden mb-3">
-                                            <span class="flex items-center px-3 bg-gray-50 dark:bg-slate-800 text-gray-400 text-sm border-r border-gray-200 dark:border-gray-600 whitespace-nowrap">
-                                                {{ rtrim(config('app.url'), '/') }}/
-                                            </span>
-                                            <input type="text" name="file_host_prefix" value="{{ $prefix ?? 'drive' }}"
-                                                   class="input-text rounded-none border-0 flex-1 text-sm" placeholder="drive" required>
+                                    <div id="dropZone"
+                                         onclick="document.getElementById('fileInput').click()"
+                                         ondragover="event.preventDefault();this.classList.add('dz-over')"
+                                         ondragleave="this.classList.remove('dz-over')"
+                                         ondrop="handleFileDrop(event)"
+                                         class="border-2 border-dashed border-gray-200 dark:border-gray-600 rounded-lg p-6 text-center cursor-pointer transition-all hover:border-gray-400 dark:hover:border-gray-400 hover:bg-gray-50 dark:hover:bg-slate-800">
+
+                                        <div id="dz-icon" class="text-4xl text-gray-300 dark:text-gray-600 mb-2 transition-transform">
+                                            <i class="bi bi-cloud-arrow-up-fill"></i>
                                         </div>
-                                        <div class="flex items-center justify-between">
-                                            <span class="text-xs text-gray-400"><i class="bi bi-link-45deg"></i> /{{ $prefix ?? 'drive' }}/fichier.png</span>
-                                            <button type="submit" class="btn btn-primary text-sm">
-                                                <i class="bi bi-check-lg mr-1"></i> {{ __('file-host::messages.save') }}
-                                            </button>
+                                        <div id="dz-title" class="text-sm font-semibold text-gray-700 dark:text-gray-300">{{ __('file-host::messages.drop_files') }}</div>
+                                        <div id="dz-sub" class="text-xs text-gray-400 mt-1">
+                                            {{ __('file-host::messages.click_to_choose') }} — {{ __('file-host::messages.max_size') }}
                                         </div>
-                                    </form>
-                                </div>
+                                        <div id="dz-file-info" style="display:none" class="mt-3">
+                                            <div class="inline-flex items-center gap-2 bg-gray-100 dark:bg-slate-700 border border-gray-200 dark:border-gray-600 rounded-lg px-3 py-1.5">
+                                                <i class="bi bi-file-earmark-check text-green-500"></i>
+                                                <span id="dz-filename" class="text-xs font-bold text-gray-700 dark:text-gray-300 max-w-[180px] truncate block"></span>
+                                                <span id="dz-filesize" class="text-xs text-gray-400"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="dz-actions" style="display:none" class="mt-3 flex justify-end items-center gap-2">
+                                        <button type="button" onclick="resetUpload()" class="btn btn-light text-sm">{{ __('file-host::messages.cancel') }}</button>
+                                        <button type="submit" class="btn btn-primary text-sm">
+                                            <i class="bi bi-upload mr-1"></i> {{ __('file-host::messages.submit_upload') }}
+                                        </button>
+                                    </div>
+                                    <div id="dz-footer" class="mt-2 text-right">
+                                        <span class="text-xs text-gray-300 dark:text-gray-600">
+                                            <i class="bi bi-lock mr-1"></i>{{ __('file-host::messages.private_hosting') }}
+                                        </span>
+                                    </div>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -198,7 +169,7 @@
                                     {{-- Lien --}}
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <code class="text-xs bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-400 px-2 py-1 rounded block max-w-[160px] truncate" title="{{ $file->url }}">
-                                            /{{ $prefix ?? 'drive' }}/{{ \Illuminate\Support\Str::limit($file->uuid, 20) }}
+                                            /{{ \App\Addons\FileHost\Models\FileHost::PREFIX }}/{{ \Illuminate\Support\Str::limit($file->uuid, 20) }}
                                         </code>
                                     </td>
 
@@ -241,7 +212,7 @@
                                                 <i class="bi bi-box-arrow-up-right"></i>
                                             </a>
                                             <form action="{{ route('admin.file-host.destroy', $file->id) }}" method="POST" class="inline"
-                                                  onsubmit="return confirm('{{ __('file-host::messages.confirm_delete') ?? 'Supprimer ?' }}');">
+                                                  onsubmit="return confirm('{{ __('file-host::messages.confirm_delete') }}');">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" title="{{ __('file-host::messages.delete') }}" class="btn-icon text-red-500 hover:text-red-700">
@@ -294,7 +265,7 @@
         <div class="flex items-center gap-3">
             <a id="preview-open-link" href="#" target="_blank"
                class="inline-flex items-center gap-2 bg-white/10 text-slate-100 border border-white/10 hover:bg-white/20 px-4 py-2 rounded-xl text-sm font-semibold transition-colors">
-                <i class="bi bi-box-arrow-up-right"></i> {{ __('file-host::messages.open') ?? 'Ouvrir' }}
+                <i class="bi bi-box-arrow-up-right"></i> {{ __('file-host::messages.open') }}
             </a>
             <button onclick="closePreview()"
                     class="bg-white/10 hover:bg-white/20 border border-white/10 text-slate-50 w-10 h-10 rounded-xl flex items-center justify-center transition-colors">
@@ -327,7 +298,7 @@
                     <label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5">{{ __('file-host::messages.link') }}</label>
                     <div class="flex border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-indigo-500 transition-all">
                         <span class="flex items-center px-4 bg-slate-50 dark:bg-slate-800 text-slate-400 font-bold text-sm border-r border-slate-200 dark:border-slate-700 whitespace-nowrap">
-                            /{{ $prefix ?? 'drive' }}/
+                            /{{ \App\Addons\FileHost\Models\FileHost::PREFIX }}/
                         </span>
                         <input type="text" name="uuid" id="edit_uuid"
                                class="flex-1 px-4 py-2.5 outline-none text-sm bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-w-0" required>
