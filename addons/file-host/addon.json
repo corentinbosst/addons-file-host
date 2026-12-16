@@ -2,7 +2,7 @@
     "name": "Host Drive",
     "description": "Module d'hébergement de fichiers (images, pdf, etc.) pour ClientXCMS V2.",
     "uuid": "file-host",
-    "version": "1.1",
+    "version": "1.3",
     "author": {
         "name": "Corentin WebSite",
         "email": "hello@corentin.site"
